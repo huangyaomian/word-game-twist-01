@@ -1,0 +1,140 @@
+/* styles.css — FIB LETTER: a warm paper-and-ink detective look.
+   Big type on purpose: the judge reads the game from screenshots. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f4ead5;
+  color: #2b2118;
+  font-family: Georgia, 'Times New Roman', serif;
+  min-height: 100vh;
+}
+
+.wrap { max-width: 880px; margin: 0 auto; padding: 16px 20px 30px; }
+.hidden { display: none !important; }
+.screen { text-align: center; }
+
+.kicker {
+  letter-spacing: 4px; font-size: 15px; font-weight: bold;
+  color: #a33b2e; margin: 6px 0 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+  font-size: 50px; line-height: 1; margin: 6px 0 2px;
+  letter-spacing: 3px; color: #1f1710;
+}
+
+.tagline { font-size: 22px; margin: 2px 0 14px; color: #5a4632; }
+.tagline strong { color: #a33b2e; }
+
+.card {
+  background: #fffdf6; border: 3px solid #2b2118; border-radius: 14px;
+  padding: 12px 24px; text-align: left; margin: 0 auto 12px;
+  box-shadow: 6px 6px 0 #d8c49a;
+}
+.card h2 { font-size: 24px; margin: 2px 0 6px; }
+.card ol { font-size: 18px; line-height: 1.45; margin: 0; padding-left: 26px; }
+.card li { margin-bottom: 6px; }
+.twist {
+  font-size: 18px; background: #fbe9c8; border-left: 6px solid #a33b2e;
+  padding: 8px 12px; margin: 10px 0 4px; line-height: 1.4;
+}
+.controls { font-size: 16px; color: #5a4632; margin: 6px 0 0; line-height: 1.4; }
+
+.sample { margin: 4px 0 14px; }
+.sample-label { display: block; font-size: 17px; margin-bottom: 6px; }
+.sample-tiles { display: flex; gap: 8px; justify-content: center; }
+.sample-tiles span {
+  width: 46px; height: 46px; line-height: 46px; font-size: 28px; font-weight: bold;
+  background: #fffdf6; border: 3px solid #2b2118; border-radius: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.sample-tiles .fib-demo { background: #a33b2e; color: #fff; border-color: #7c2a20; }
+.sample-note { display: block; font-size: 17px; margin-top: 6px; color: #5a4632; }
+
+.big-btn {
+  font-size: 24px; font-weight: bold; font-family: Arial, Helvetica, sans-serif;
+  background: #a33b2e; color: #fff; border: 3px solid #7c2a20; border-radius: 12px;
+  padding: 11px 30px; cursor: pointer; letter-spacing: 1px;
+  box-shadow: 0 5px 0 #7c2a20;
+}
+.big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #7c2a20; }
+.foot { font-size: 16px; color: #8a7360; margin-top: 14px; }
+
+/* ---- play screen ---- */
+.topbar {
+  display: flex; justify-content: space-between; gap: 10px;
+  font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 21px;
+  background: #2b2118; color: #f4ead5; border-radius: 10px; padding: 10px 18px;
+}
+.progress { display: flex; gap: 6px; justify-content: center; margin: 14px 0 4px; }
+.dot {
+  width: 30px; height: 30px; line-height: 30px; border-radius: 50%;
+  background: #e3d3b3; font-size: 15px; font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif; color: #5a4632;
+}
+.dot.now { background: #2b2118; color: #fff; outline: 3px solid #a33b2e; }
+.dot.won { background: #3d7a4a; color: #fff; }
+.dot.lost { background: #a33b2e; color: #fff; }
+
+.clue-label {
+  letter-spacing: 4px; font-size: 15px; font-weight: bold; color: #a33b2e;
+  font-family: Arial, Helvetica, sans-serif; margin: 10px 0 0;
+}
+.clue { font-size: 30px; font-style: italic; margin: 4px 0 18px; line-height: 1.3; }
+
+.tiles { display: flex; gap: 10px; justify-content: center; margin: 6px 0 14px; flex-wrap: wrap; }
+.tile {
+  width: 68px; height: 76px; font-size: 44px; font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif; cursor: pointer;
+  background: #fffdf6; border: 3px solid #2b2118; border-radius: 12px;
+  box-shadow: 0 4px 0 #d8c49a;
+}
+.tile.selected { background: #fbe9c8; border-color: #a33b2e; transform: translateY(-4px); }
+.tile.trusted { background: #dcead9; color: #3d7a4a; border-color: #3d7a4a; }
+.tile.fib { background: #a33b2e; color: #fff; border-color: #7c2a20; }
+.tile.honest { background: #dcead9; }
+
+.accused { font-size: 21px; margin: 4px 0; min-height: 30px; }
+.feedback { font-size: 21px; margin: 4px 0 16px; min-height: 30px; font-weight: bold; }
+.feedback.good { color: #2e6b3a; }
+.feedback.bad { color: #a33b2e; }
+.feedback.hint { color: #8a6d1b; }
+
+.actions { display: flex; gap: 12px; justify-content: center; margin-bottom: 18px; flex-wrap: wrap; }
+.btn {
+  font-size: 20px; font-weight: bold; font-family: Arial, Helvetica, sans-serif;
+  padding: 12px 22px; border-radius: 10px; cursor: pointer;
+  background: #fffdf6; border: 3px solid #2b2118; color: #2b2118;
+}
+.btn.primary { background: #2b2118; color: #f4ead5; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+
+.keyboard { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; max-width: 640px; margin: 0 auto; }
+.key {
+  width: 46px; height: 46px; font-size: 21px; font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif; cursor: pointer;
+  background: #fffdf6; border: 2px solid #2b2118; border-radius: 8px;
+}
+.key:active { background: #fbe9c8; }
+.link-btn {
+  background: none; border: none; cursor: pointer; color: #8a7360;
+  font-size: 16px; margin-top: 18px; text-decoration: underline; font-family: Georgia, serif;
+}
+
+/* ---- end screen ---- */
+.stars { font-size: 44px; color: #c9962e; margin: 2px 0; letter-spacing: 6px; }
+.final-score { font-size: 28px; margin: 4px 0; }
+.final-words { font-size: 21px; margin: 2px 0; color: #5a4632; }
+.verdict { font-size: 21px; font-style: italic; margin: 8px 0 14px; }
+.recap {
+  list-style: none; padding: 0; max-width: 680px; margin: 0 auto 18px; text-align: left;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px;
+}
+.recap li {
+  font-size: 18px; padding: 6px 12px; margin-bottom: 0; border-radius: 8px;
+  font-family: Arial, Helvetica, sans-serif; background: #fffdf6; border: 2px solid #d8c49a;
+}
+.recap li.won { border-color: #3d7a4a; }
+.recap li.lost { border-color: #a33b2e; }

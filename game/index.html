@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIB LETTER — One Letter Lies</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ============ HOW TO PLAY / START ============ -->
+  <section id="screen-start" class="screen">
+    <p class="kicker">A WORD GAME WITH A TWIST</p>
+    <h1>FIB LETTER</h1>
+    <p class="tagline">One letter lies. <strong>Catch it.</strong></p>
+
+    <div class="card howto">
+      <h2>How to play</h2>
+      <ol>
+        <li>Each round shows a <strong>clue</strong> and a word — but <strong>exactly one letter is a fib</strong>: it has been swapped for a wrong one.</li>
+        <li><strong>Click a tile</strong> to accuse it, then <strong>type the true letter</strong> (keyboard or the on-screen keys) and press <strong>CHECK</strong>.</li>
+        <li>Right tile + right letter = the fib is caught, <strong>+100 points</strong>. Wrong accusation costs a try — you get <strong>3 tries</strong> per round.</li>
+        <li>Not sure a tile is lying? Mark it <strong>TRUSTED</strong> to rule it out. Stuck? A <strong>HINT</strong> points at the fib for −25 points.</li>
+        <li><strong>10 rounds.</strong> Catch every fib to earn 3 stars.</li>
+      </ol>
+      <p class="twist"><strong>The twist:</strong> you are not guessing a word — you are <em>interrogating</em> one. Every letter is a suspect, and only one of them is lying.</p>
+      <p class="controls"><strong>Controls:</strong> mouse click to pick a tile · A–Z to type a letter · Enter to check · ← → to move between tiles · H for a hint</p>
+    </div>
+
+    <div class="sample">
+      <span class="sample-label">Example — clue: “Keeps the doctor away”</span>
+      <div class="sample-tiles"><span>A</span><span>P</span><span class="fib-demo">Q</span><span>L</span><span>E</span></div>
+      <span class="sample-note">Tile 3 is the fib — the true word is APPLE.</span>
+    </div>
+
+    <button id="start-btn" class="big-btn" type="button">▶&nbsp; START THE GAME</button>
+    <p class="foot">10 rounds · no timer · works offline</p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen hidden">
+    <div class="topbar">
+      <span id="round-label">Round 1 of 10</span>
+      <span id="score">Score 0</span>
+      <span id="tries">Tries left 3</span>
+    </div>
+    <div id="progress" class="progress" aria-label="round progress"></div>
+
+    <p class="clue-label">CLUE</p>
+    <p id="clue" class="clue"></p>
+
+    <div id="tiles" class="tiles" aria-label="word tiles"></div>
+
+    <p id="accused" class="accused"></p>
+    <p id="feedback" class="feedback"></p>
+
+    <div class="actions">
+      <button id="trust-btn" class="btn" type="button">✓ TRUST TILE</button>
+      <button id="hint-btn" class="btn" type="button">💡 HINT (−25)</button>
+      <button id="check-btn" class="btn primary" type="button">CHECK ✓</button>
+      <button id="next-btn" class="btn primary hidden" type="button">NEXT ROUND →</button>
+    </div>
+
+    <div id="keyboard" class="keyboard" aria-label="letter keyboard"></div>
+    <button id="how-btn" class="link-btn" type="button">← back to How to Play</button>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="screen-end" class="screen hidden">
+    <p class="kicker">GAME OVER</p>
+    <h1>THE FIB FILE</h1>
+    <p id="final-stars" class="stars">★★★</p>
+    <p class="final-score">Final score: <strong id="final-score">0 / 1000</strong></p>
+    <p id="final-words" class="final-words"></p>
+    <p id="final-verdict" class="verdict"></p>
+    <ol id="recap" class="recap"></ol>
+    <button id="again-btn" class="big-btn" type="button">↻&nbsp; PLAY AGAIN</button>
+    <p class="foot">FIB LETTER — every letter a suspect, only one lying.</p>
+  </section>
+
+</main>
+<script src="words.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
